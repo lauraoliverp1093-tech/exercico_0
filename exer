@@ -1,0 +1,48 @@
+import java.util.ArrayList;
+
+class Salgado {
+    private String nome;
+
+    public Salgado(String nome) {
+        this.nome = nome;
+    }
+    public String getNome() {
+        return nome;
+    }
+}
+class Cantina {
+    private String nome;
+    private ArrayList<Salgado> salgados;
+
+    public Cantina(String nome) {
+        this.nome = nome;
+        this.salgados = new ArrayList<>();
+    }
+
+    public void addSalgado(Salgado novoSalgado) {
+        salgados.add(novoSalgado);
+    }
+
+    public void mostraInfo() {
+        System.out.println("Cantina: " + nome);
+        System.out.println("Salgados disponíveis:");
+        for (Salgado s : salgados) {
+            System.out.println("- " + s.getNome());
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Cantina cantina = new Cantina("Cantina do Inatel");
+
+        Salgado s1 = new Salgado("Coxinha");
+        Salgado s2 = new Salgado("Pastel");
+        Salgado s3 = new Salgado("Empada");
+
+        cantina.addSalgado(s1);
+        cantina.addSalgado(s2);
+        cantina.addSalgado(s3);
+
+        cantina.mostraInfo();
+    }
+}
